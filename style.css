@@ -1,0 +1,18 @@
+/* Дополнительные стили для анимаций и улучшения UX */
+body {
+  scroll-behavior: smooth;
+}
+
+#app > div:not(.hidden) {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Кнопки карточек — плавное изменение фона */
+#step2 .bg-white:hover {
+  background-color: #f0f9ff;
+}

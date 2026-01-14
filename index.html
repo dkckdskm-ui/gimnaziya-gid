@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Твой путь: Иркутск</title>
+  <!-- Подключаем Tailwind CSS через CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Дополнительные стили -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Настройка Tailwind (опционально) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6', // синий акцент
+            secondary: '#1E40AF',
+            light: '#EFF6FF',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+  <!-- Основной контейнер -->
+  <div id="app" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 transition-opacity duration-500">
+
+    <!-- Шаг 1: Интро -->
+    <div id="step1" class="text-center max-w-2xl">
+      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4">Твой путь: Иркутск</h1>
+      <p class="text-lg md:text-xl text-gray-600 mb-8">Гид для учеников гимназии №3</p>
+      <button onclick="goToStep(2)" class="bg-primary hover:bg-secondary text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg transition-transform transform hover:scale-105">
+        Начать выбор
+      </button>
+    </div>
+
+    <!-- Шаг 2: Выбор пути -->
+    <div id="step2" class="hidden max-w-3xl w-full">
+      <h2 class="text-2xl font-semibold text-center mb-8">Ты учишься в 9 классе и думаешь, куда двигаться дальше?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div onclick="selectPath('school')" class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg cursor-pointer transition-all border-2 border-transparent hover:border-primary">
+          <h3 class="text-xl font-bold mb-3">Вариант А</h3>
+          <p class="text-gray-700">Пойти в 10–11 класс гимназии, чтобы готовиться к ВУЗу</p>
+        </div>
+        <div onclick="selectPath('college')" class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg cursor-pointer transition-all border-2 border-transparent hover:border-primary">
+          <h3 class="text-xl font-bold mb-3">Вариант Б</h3>
+          <p class="text-gray-700">Рассмотреть колледж или техникум после 9 класса</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Шаг 3: Профориентация -->
+    <div id="step3" class="hidden max-w-3xl w-full">
+      <h2 id="step3-title" class="text-2xl font-semibold text-center mb-6"></h2>
+      <div id="quiz-container" class="space-y-6"></div>
+      <div id="college-directions" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-6"></div>
+      <button id="submit-quiz-btn" class="mt-6 bg-primary hover:bg-secondary text-white font-bold py-2 px-6 rounded hidden">Показать результат</button>
+    </div>
+
+    <!-- Шаг 4: Выбор заведения -->
+    <div id="step4" class="hidden max-w-4xl w-full">
+      <h2 id="result-title" class="text-2xl font-semibold text-center mb-6"></h2>
+      <div id="institutions-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-xl max-w-2xl w-full p-6 relative">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">&times;</button>
+        <h3 id="modal-title" class="text-2xl font-bold mb-3"></h3>
+        <p id="modal-desc" class="text-gray-700 mb-4"></p>
+        <a id="modal-link" href="#" target="_blank" class="inline-block bg-primary text-white py-2 px-4 rounded hover:bg-secondary">Перейти на сайт</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Подключаем данные и скрипты -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
